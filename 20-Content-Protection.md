@@ -1,4 +1,4 @@
-# 20 Content Protection
+# 20 - Content Protection
 
 PMPro Magic Levels integrates with Paid Memberships Pro's built-in content protection system, allowing you to automatically protect content when creating membership levels.
 

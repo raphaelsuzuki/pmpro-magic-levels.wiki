@@ -1,4 +1,4 @@
-# 10 PHP Integration
+# 10 - PHP Integration
 
 If you are a developer looking to integrate **PMPro Magic Levels** into your custom theme, plugin, or a form plugin that isn't officially documented, you can use the internal PHP API.
 

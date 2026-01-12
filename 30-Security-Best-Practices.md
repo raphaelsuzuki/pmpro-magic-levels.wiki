@@ -1,4 +1,4 @@
-# 30 Security Best Practices
+# 30 - Security Best Practices
 
 ## Overview
 

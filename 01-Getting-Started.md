@@ -1,4 +1,4 @@
-# 01 Getting Started
+# 01 - Getting Started
 
 ## What is PMPro Magic Levels?
 
