@@ -33,10 +33,10 @@ This method uses direct PHP calls. It is recommended for any plugin running on t
 *   **Performance:** No network latency.
 
 ### Specific Guides:
-*   [Contact Form 7 Guide](13-Contact-Form-7-Integration)
-*   [Formidable Forms Guide](12-Formidable-Forms-Integration)
-*   [WSForm Guide (Webhooks & PHP)](11-WSForm-Integration)
-*   [Remote Webhook Guide (External)](15-Webhooks-and-cURL-Examples)
+*   [Contact Form 7 Guide](Contact-Form-7-Integration)
+*   [Formidable Forms Guide](Formidable-Forms-Integration)
+*   [WSForm Guide (Webhooks & PHP)](WSForm-Integration)
+*   [Remote Webhook Guide (External)](Webhooks-and-cURL-Examples)
 
 ---
 

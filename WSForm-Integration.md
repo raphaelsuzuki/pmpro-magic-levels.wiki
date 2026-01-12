@@ -1,4 +1,4 @@
-# 11 - WSForm Integration
+# WSForm Integration
 
 This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using either Webhooks (Remote) or PHP (Local).
 

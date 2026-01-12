@@ -1,4 +1,4 @@
-# 10 - PHP Integration
+# PHP Integration
 
 If you are a developer looking to integrate **PMPro Magic Levels** into your custom theme, plugin, or a form plugin that isn't officially documented, you can use the internal PHP API.
 
@@ -73,13 +73,13 @@ if ( function_exists( 'pmpro_magic_levels_process' ) ) {
 For specific form plugins, we use hooks to intercept the submission and call the function above.
 
 ### WS Form
-Use the `wsf_action_redirect_url` filter. [See WSForm Integration Guide](11-WSForm-Integration).
+Use the `wsf_action_redirect_url` filter. [See WSForm Integration Guide](WSForm-Integration).
 
 ### Formidable Forms
-Use the `frm_redirect_url` filter. [See Formidable Integration Guide](12-Formidable-Forms-Integration).
+Use the `frm_redirect_url` filter. [See Formidable Integration Guide](Formidable-Forms-Integration).
 
 ### Contact Form 7
-Use the `wpcf7_before_send_mail` action and a JS redirect. [See Contact Form 7 Guide](13-Contact-Form-7-Integration).
+Use the `wpcf7_before_send_mail` action and a JS redirect. [See Contact Form 7 Guide](Contact-Form-7-Integration).
 
 ---
 
