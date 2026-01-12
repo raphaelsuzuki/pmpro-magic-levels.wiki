@@ -1,4 +1,4 @@
-# Contact Form 7 Integration
+# 13 Contact Form 7 Integration
 
 Contact Form 7 (CF7) does not natively support redirection or advanced API handling. However, effective from 2024, the best way to integrate it with PMPro Magic Levels is by using a custom code snippet that hooks into the submission process.
 

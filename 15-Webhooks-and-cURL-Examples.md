@@ -264,5 +264,5 @@ Build your redirect URL using the `level_id`:
 
 ## Next Steps
 
-*   [WSForm Integration Guide](WSForm-Integration) - Detailed guide for WSForm users.
-*   [PHP Integration Guide](PHP-Integration) - For internal WordPress integrations.
+*   [WSForm Integration Guide](11-WSForm-Integration) - Detailed guide for WSForm users.
+*   [PHP Integration Guide](10-PHP-Integration) - For internal WordPress integrations.

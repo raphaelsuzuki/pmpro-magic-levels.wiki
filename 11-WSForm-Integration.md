@@ -1,4 +1,4 @@
-# WSForm Integration
+# 11 WSForm Integration
 
 This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using either Webhooks (Remote) or PHP (Local).
 
@@ -37,7 +37,7 @@ Create a form with fields for:
 
 ### 3. Add the Code Snippet
 
-Add the following code to your theme's `functions.php` or a code snippets plugin.
+Add the following code to your theme's `functions.php` or a code snippets plugin. This version is optimized for type safety and handles fuzzy field IDs.
 
 ```php
 /**
@@ -47,35 +47,69 @@ add_filter( 'wsf_action_redirect_url', 'my_wsform_pmpro_magic_levels_redirect', 
 function my_wsform_pmpro_magic_levels_redirect( $url, $form, $submit, $config ) {
 	// 1. CONFIGURATION: Set your IDs here.
 	$target_form_id = 123; // Replace with your Form ID
-	$name_field_id  = 10;  // Replace with Field ID for Level Name
-	$price_field_id = 11;  // Replace with Field ID for Price
+	$name_field_id  = 3;   // Field ID for Level Name or Plan Type
+	$price_field_id = 14;  // Field ID for Price (Ideally a Calculation field)
 
 	if ( (int) $form->id !== $target_form_id ) {
 		return $url;
 	}
 
-	// 2. Fetch submitted data.
-	$level_name = wsf_submit_get_value( $submit->id, $name_field_id );
-	$price      = wsf_submit_get_value( $submit->id, $price_field_id );
+	// 2. EXTRACTION: Safely get values from memory.
+	// We avoid database helpers to prevent "Invalid submit" lock errors.
+	$plan  = 'Standard';
+	$price = 0;
 
-	// 3. Prepare the payload.
-	$body = array(
-		'name'           => $level_name ? $level_name : 'Standard - Level',
-		'billing_amount' => $price ? $price : 0,
-		'cycle_period'   => 'Month',
-		'cycle_number'   => 1,
+	if ( isset( $submit->meta ) && is_array( $submit->meta ) ) {
+		foreach ( $submit->meta as $fid => $data ) {
+			$clean_id = (int) str_replace( 'field_', '', $fid );
+			
+			// Detect Plan Name
+			if ( $clean_id === $name_field_id ) {
+				$val = $data['value'];
+				$plan = is_array( $val ) ? (string) reset( $val ) : (string) $val;
+				// If radio field has 'text' (label), use that for the level name
+				if ( ! empty( $data['text'] ) ) $plan = $data['text'];
+			}
+			
+			// Detect Price
+			if ( $clean_id === $price_field_id ) {
+				// Prioritize raw numeric values from WS Form Pro
+				if ( ! empty( $data['numeric_value'] ) ) {
+					$price = (float) $data['numeric_value'];
+				} else {
+					$raw_val = is_array( $data['value'] ) ? reset( $data['value'] ) : $data['value'];
+					$price = (float) preg_replace( '/[^0-9.]/', '', (string) $raw_val );
+				}
+			}
+		}
+	}
+
+	// 3. Fallback: If price is still 0, check ecommerce total
+	if ( $price <= 0 && isset( $submit->ecommerce['cart_total'] ) ) {
+		$price = (float) $submit->ecommerce['cart_total'];
+	}
+
+	// 4. Abort if validation failed locally
+	if ( $price <= 0 ) {
+		return $url;
+	}
+
+	// 5. PROCESS: Dynamic level name (Group - Level)
+	$level_data = array(
+		'name'            => sprintf( 'Membership - %s', $plan ),
+		'billing_amount'  => $price,
+		'initial_payment' => $price,
+		'cycle_period'    => 'Month',
+		'cycle_number'    => 1,
 	);
 
-	// 4. Call Magic Levels.
 	if ( function_exists( 'pmpro_magic_levels_process' ) ) {
-		$result = pmpro_magic_levels_process( $body );
-
-		if ( $result['success'] && ! empty( $result['redirect_url'] ) ) {
+		$result = pmpro_magic_levels_process( $level_data );
+		if ( $result['success'] ) {
 			return $result['redirect_url'];
 		}
 	}
 
-	// Fallback: If something failed, return the original URL (e.g., a "Thank You" page).
 	return $url;
 }
 ```
@@ -177,21 +211,29 @@ To redirect the user to checkout after a successful submission:
 
 ## Troubleshooting
 
-### 1. "400 Bad Request"
+### 1. "400 Bad Request" (Webhook)
 *   **Cause**: Validation failed.
 *   **Fix**:
     *   **Group Format:** Ensure the `name` field includes a group (e.g., `Group - Level`). The ` - ` (space-dash-space) separator is **required**.
     *   Check that `billing_amount` is mapped as a **Float**.
     *   Ensure `cycle_period` is valid (Day, Week, Month, Year).
 
-### 2. "401 Unauthorized"
+### 2. "401 Unauthorized" (Webhook)
 *   **Cause**: Invalid token.
 *   **Fix**: Check `Authorization: Bearer YOUR_TOKEN` header and ensure the webhook is enabled in PMPro settings.
 
-### 3. Redirect not working (Redirects to root or text url)
-*   **Cause**: WSForm not parsing response.
-*   **Fix**: Check "Process Response" in Webhook settings. Use `#webhook_response(redirect_url)`.
+### 3. Redirect not working
+*   **Cause**: WSForm not parsing response (Webhook) or Filter Priority (PHP).
+*   **Fix**: 
+    *   **Webhook**: Check "Process Response" in Webhook settings. Use `#webhook_response(redirect_url)`.
+    *   **PHP**: Ensure your **Redirect Action** is the **last action** in your form's action list.
 
 ### 4. Price is 0 or ignored
-*   **Cause**: Currency symbols in input.
-*   **Fix**: Use the **Hidden Field** technique described above with `#calc(#field(ID))`.
+*   **Cause**: Currency symbols (¥, $, €) or commas in the string input.
+*   **Fix**: 
+    *   **Webhook**: Use the **Hidden Field** technique with `#calc(#field(ID))`.
+    *   **PHP**: Use the `preg_replace` cleaning method shown in the robust snippet above to strip non-numeric characters before casting to float.
+
+### 5. "Error: Invalid submit" (PHP)
+*   **Cause**: Attempting to use `wsf_submit_get_value()` before the submission is fully committed to the database.
+*   **Fix**: Avoid database helper functions inside the redirect filter. Pull data directly from the `$submit->meta` object array as shown in the robust snippet.

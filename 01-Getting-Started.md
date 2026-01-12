@@ -1,4 +1,4 @@
-# Getting Started with PMPro Magic Levels
+# 01 Getting Started
 
 ## What is PMPro Magic Levels?
 
@@ -20,13 +20,13 @@ PMPro Magic Levels allows you to dynamically create membership levels from form 
 
 For forms on the same site (e.g., CF7, Formidable, WSForm), use the PHP function directly. It is faster, more secure, and allows for instant redirects.
 
-*   **See the [PHP Integration Guide](PHP-Integration)** for complete function reference and code snippets.
+*   **See the [PHP Integration Guide](10-PHP-Integration)** for complete function reference and code snippets.
 
 ### Method 2: Remote Webhook Integration
 
 Use the webhook endpoint for external services, automation tools (n8n, Zapier), or AJAX-based frontends.
 
-*   **See the [Webhooks & cURL Examples](Webhooks-and-cURL-Examples)** for full API documentation and payload examples.
+*   **See the [Webhooks & cURL Examples](15-Webhooks-and-cURL-Examples)** for full API documentation and payload examples.
 
 ## Understanding Groups
 
@@ -39,5 +39,5 @@ This is required for PMPro 3.x's group-based level management.
 
 ## Next Steps
 
-- [Configuration Options](Filters-Reference) - Customize validation rules
-- [WSForm Integration](WSForm-Integration) - Step-by-step WSForm setup
+- [Configuration Options](35-Filters-Reference) - Customize validation rules
+- [WSForm Integration](11-WSForm-Integration) - Step-by-step WSForm setup

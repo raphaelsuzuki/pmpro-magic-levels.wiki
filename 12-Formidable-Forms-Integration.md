@@ -1,4 +1,4 @@
-# Formidable Forms Integration
+# 12 Formidable Forms Integration
 
 Integration with Formidable Forms is best achieved using a PHP code snippet. This ensures that the user is immediately redirected to the PMPro checkout page upon form submission.
 

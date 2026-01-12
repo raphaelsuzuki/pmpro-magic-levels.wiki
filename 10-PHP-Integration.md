@@ -1,4 +1,4 @@
-# General PHP Integration Guide
+# 10 PHP Integration
 
 If you are a developer looking to integrate **PMPro Magic Levels** into your custom theme, plugin, or a form plugin that isn't officially documented, you can use the internal PHP API.
 
@@ -73,23 +73,43 @@ if ( function_exists( 'pmpro_magic_levels_process' ) ) {
 For specific form plugins, we use hooks to intercept the submission and call the function above.
 
 ### WS Form
-Use the `wsf_action_redirect_url` filter. [See WSForm Integration Guide](WSForm-Integration).
+Use the `wsf_action_redirect_url` filter. [See WSForm Integration Guide](11-WSForm-Integration).
 
 ### Formidable Forms
-Use the `frm_redirect_url` filter. [See Formidable Integration Guide](Formidable-Forms-Integration).
+Use the `frm_redirect_url` filter. [See Formidable Integration Guide](12-Formidable-Forms-Integration).
 
 ### Contact Form 7
-Use the `wpcf7_before_send_mail` action and a JS redirect. [See Contact Form 7 Guide](Contact-Form-7-Integration).
+Use the `wpcf7_before_send_mail` action and a JS redirect. [See Contact Form 7 Guide](13-Contact-Form-7-Integration).
+
+---
+
+---
+
+## Best Practices
+
+### 1. Price Cleaning
+If your source data (e.g., from a form) contains currency symbols or locale-specific formatting (like `¥627,000`), casting it directly to a float will often result in `0`. Always clean the string first:
+
+```php
+$raw_price = "¥627,000";
+$clean_price = (float) preg_replace( '/[^0-9.]/', '', $raw_price ); // Result: 627000.0
+```
+
+### 2. Mandatory Group Format
+PMPro 3.x uses "Groups" to organize levels. The Magic Levels engine **requires** the level name to follow the `Group - Level` format. If the separator ` - ` (space-dash-space) is missing, validation will fail.
+
+### 3. Avoiding Database Locks
+When integrating with form plugins (like WS Form), avoid using database helper functions (like `get_post_meta` or `wsf_submit_get_value`) inside redirect filters. These filters often run *before* the database transaction is fully committed. Instead, pull your data from the plugin's in-memory submission objects.
 
 ---
 
 ## Troubleshooting
 
 ### "Invalid Group Format"
-Remember that PMPro 3.x requires levels to have a group. Ensure your `'name'` parameter includes the separator: `Group - Level`.
+Ensure your `'name'` parameter includes the separator: `Group - Level`.
 
 ### Validation Errors
 If the process fails, check the returned `$result['error']`. Common causes include:
 *   Price outside of allowed `min_price` / `max_price` filters.
-*   Price not matching the `price_increment` filter.
 *   Invalid `cycle_period` (must be Day, Week, Month, or Year).
+*   Daily creation limits exceeded.
