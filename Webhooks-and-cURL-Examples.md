@@ -262,17 +262,7 @@ Build your redirect URL using the `level_id`:
 3. **Test checkout:** Build URL `/checkout/?level={level_id}` and visit it
 4. **Check caching:** Run the same request twice - second time should return `"cached": true`
 
-## WSForm Integration
+## Next Steps
 
-To use groups in WSForm, just format the name field with the separator:
-
-```json
-{
-  "name": "Basic - #field(1)",
-  "billing_amount": "#field(2)",
-  "cycle_period": "Month",
-  "cycle_number": 1
-}
-```
-
-If field(1) contains "Gold", the level will be "Basic - Gold" in the "Basic" group.
+*   [WSForm Integration Guide](WSForm-Integration) - Detailed guide for WSForm users.
+*   [PHP Integration Guide](PHP-Integration) - For internal WordPress integrations.

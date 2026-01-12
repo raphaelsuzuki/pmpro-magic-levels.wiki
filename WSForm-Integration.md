@@ -1,8 +1,88 @@
 # WSForm Integration
 
-This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using webhooks.
+This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using either Webhooks (Remote) or PHP (Local).
 
-## Webhook Setup in WSForm
+## Which Method Should I Use?
+
+| Method | Best For | Pros | Cons |
+| :--- | :--- | :--- | :--- |
+| **WSForm Webhook Action** | Non-developers, quick setup | No code needed, native UI | Higher latency, needs Bearer tokens |
+| **PHP Code Snippet** | Developers, better performance | Instant redirect, more secure | Requires PHP knowledge |
+
+---
+
+## PHP Integration (Recommended)
+
+Integration via PHP is the most efficient method as it runs locally without network overhead and doesn't require API tokens.
+
+### The Strategy
+
+We will use the `wsf_action_redirect_url` filter to:
+1.  Intercept the form submission before the redirect.
+2.  Process the level data using the Magic Levels engine.
+3.  Rewrite the redirect URL to the dynamic checkout link.
+
+### 1. Create Your Form
+Create a form with fields for:
+*   **Level Name** (e.g. "Group - Level Name")
+*   **Price**
+*   **Cycle** (Optional)
+
+**Note the Field IDs** for these fields.
+
+### 2. Configure Form Settings
+*   Go to **Actions**.
+*   Add a **Redirect** action.
+*   Enter a placeholder URL (e.g., `https://example.com`). This will be overwritten by our snippet.
+
+### 3. Add the Code Snippet
+
+Add the following code to your theme's `functions.php` or a code snippets plugin.
+
+```php
+/**
+ * Integrate WS Form with PMPro Magic Levels via PHP
+ */
+add_filter( 'wsf_action_redirect_url', 'my_wsform_pmpro_magic_levels_redirect', 10, 4 );
+function my_wsform_pmpro_magic_levels_redirect( $url, $form, $submit, $config ) {
+	// 1. CONFIGURATION: Set your IDs here.
+	$target_form_id = 123; // Replace with your Form ID
+	$name_field_id  = 10;  // Replace with Field ID for Level Name
+	$price_field_id = 11;  // Replace with Field ID for Price
+
+	if ( (int) $form->id !== $target_form_id ) {
+		return $url;
+	}
+
+	// 2. Fetch submitted data.
+	$level_name = wsf_submit_get_value( $submit->id, $name_field_id );
+	$price      = wsf_submit_get_value( $submit->id, $price_field_id );
+
+	// 3. Prepare the payload.
+	$body = array(
+		'name'           => $level_name ? $level_name : 'Standard - Level',
+		'billing_amount' => $price ? $price : 0,
+		'cycle_period'   => 'Month',
+		'cycle_number'   => 1,
+	);
+
+	// 4. Call Magic Levels.
+	if ( function_exists( 'pmpro_magic_levels_process' ) ) {
+		$result = pmpro_magic_levels_process( $body );
+
+		if ( $result['success'] && ! empty( $result['redirect_url'] ) ) {
+			return $result['redirect_url'];
+		}
+	}
+
+	// Fallback: If something failed, return the original URL (e.g., a "Thank You" page).
+	return $url;
+}
+```
+
+---
+
+## Webhook Setup in WSForm (Alternative)
 
 1.  In WSForm, go to your **Form Settings**.
 2.  Click on the **Actions** tab.

@@ -19,6 +19,7 @@ How to connect your forms (Recommended: Direct PHP Integration).
 *   **[Managing Tokens](Security-Best-Practices#token-rotation--audit)**: How to rotate and secure your API authentication.
 
 ## Developer Reference
+*   **[PHP Integration Guide](PHP-Integration)**: How to use the internal API for custom integrations.
 *   **[Hooks & Filters API](Filters-Reference)**: The full list of 20+ WordPress filters to customize everything.
 *   **[Advanced Validation Cookbook](Advanced-Validation)**: Snippets for complex pricing logic and restrictions.
 

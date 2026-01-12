@@ -16,60 +16,17 @@ PMPro Magic Levels allows you to dynamically create membership levels from form 
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. That's it! No configuration needed to get started.
 
-### Method 1: Direct PHP Integration (Recommended)
+### Method 1: Internal PHP Integration (Recommended)
 
-For internal WordPress integrations (forms on the same site), use the PHP function directly. It is faster, more secure, and allows for instant redirects.
+For forms on the same site (e.g., CF7, Formidable, WSForm), use the PHP function directly. It is faster, more secure, and allows for instant redirects.
 
-```php
-$result = pmpro_magic_levels_process(
-	array(
-		'name'           => 'Basic - Gold',
-		'billing_amount' => 29.99,
-		'cycle_period'   => 'Month',
-		'cycle_number'   => 1,
-	)
-);
+*   **See the [PHP Integration Guide](PHP-Integration)** for complete function reference and code snippets.
 
-if ( $result['success'] ) {
-	// Redirect the user to the generated checkout URL.
-	wp_redirect( $result['redirect_url'] );
-	exit;
-}
-```
+### Method 2: Remote Webhook Integration
 
-**Note:** The PHP function doesn't require authentication because it runs within your WordPress environment.
+Use the webhook endpoint for external services, automation tools (n8n, Zapier), or AJAX-based frontends.
 
-### Method 2: External Webhook Integration
-
-Use the webhook endpoint if you are connecting external services (like automation tools) or if you are using an AJAX-based frontend.
-
-1. Go to **PMPro > Magic Levels** in WordPress admin
-2. Check "Enable webhook endpoint"
-3. Copy your Bearer token
-4. Send a POST request:
-
-```bash
-curl -X POST https://yoursite.com/wp-json/pmpro-magic-levels/v1/process \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_TOKEN_FROM_ADMIN" \
-  -d '{
-    "name": "Basic - Gold",
-    "billing_amount": 29.99,
-    "cycle_period": "Month",
-    "cycle_number": 1
-  }'
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "level_id": 5,
-  "redirect_url": "https://yoursite.com/checkout/?pmpro_level=5",
-  "level_created": true,
-  "message": "New level created"
-}
-```
+*   **See the [Webhooks & cURL Examples](Webhooks-and-cURL-Examples)** for full API documentation and payload examples.
 
 ## Understanding Groups
 

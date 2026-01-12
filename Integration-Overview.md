@@ -35,6 +35,7 @@ This method uses direct PHP calls. It is recommended for any plugin running on t
 ### Specific Guides:
 *   [Contact Form 7 Guide](Contact-Form-7-Integration)
 *   [Formidable Forms Guide](Formidable-Forms-Integration)
+*   [WSForm Guide (Webhooks & PHP)](WSForm-Integration)
 *   [Remote Webhook Guide (External)](Webhooks-and-cURL-Examples)
 
 ---
