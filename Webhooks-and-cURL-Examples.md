@@ -1,10 +1,10 @@
-# cURL Test Examples for PMPro Magic Levels
+# REST API Integration (Remote) - cURL Examples
 
 Replace `yoursite.com` with your actual domain.
 
-## Basic Level with Group (Required)
+## Basic Level with "Group - Level" format (Required)
 
-**Important:** All level names must include a group using the format `"GroupName - LevelName"`.
+**Important:** All level names must include a group using the **Group - Level** format.
 
 ```bash
 curl -X POST https://yoursite.com/wp-json/pmpro-magic-levels/v1/process \
@@ -19,7 +19,7 @@ curl -X POST https://yoursite.com/wp-json/pmpro-magic-levels/v1/process \
 
 ## Level with Group
 
-Use the format: `"GroupName - LevelName"`
+Use the **Group - Level** format:
 
 The plugin automatically creates a group called "GroupName" and assigns the level to it.
 
@@ -182,7 +182,7 @@ curl -X POST https://yoursite.com/wp-json/pmpro-magic-levels/v1/process \
   }'
 ```
 
-## With Bearer Token Authentication
+## Bearer Token Authentication
 
 Get your Bearer token from the admin interface (PMPro > Magic Levels), then include it in the Authorization header:
 
@@ -198,13 +198,11 @@ curl -X POST https://yoursite.com/wp-json/pmpro-magic-levels/v1/process \
   }'
 ```
 
-**Note:** The Bearer token is managed through the admin interface. Enable the webhook endpoint in PMPro > Magic Levels to generate your token.
-
-## How Groups Work
+**Note:** The Bearer Token is managed through the admin interface. Enable the REST API Endpoint in **PMPro > Magic Levels** to generate your token.
 
 The plugin automatically creates groups based on the level name:
 
-- **Format:** `"GroupName - LevelName"`
+- **Format:** **Group - Level**
 - **Separator:** ` - ` (space, hyphen, space)
 - **Example:** `"Basic - Gold"` creates a group called "Basic"
 
@@ -265,4 +263,4 @@ Build your redirect URL using the `level_id`:
 ## Next Steps
 
 *   [WSForm Integration Guide](WSForm-Integration) - Detailed guide for WSForm users.
-*   [PHP Integration Guide](PHP-Integration) - For internal WordPress integrations.
+*   [Internal PHP Integration Guide](PHP-Integration) - For internal WordPress integrations.

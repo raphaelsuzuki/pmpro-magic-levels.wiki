@@ -75,11 +75,11 @@ document.addEventListener( 'wpcf7mailsent', function( event ) {
 ```
 
 ## How it Works
-1.  **PHP Integration:** When the form is submitted, the PHP code processes the level creation internally. It attaches the resulting `redirect_url` to the JSON response that CF7 sends back to the browser.
+1.  **Internal PHP Integration:** When the form is submitted, the PHP code processes the level creation internally using the `pmpro_magic_levels_process()` function. It attaches the resulting `redirect_url` to the JSON response that CF7 sends back to the browser.
 2.  **JS Redirect:** The `wpcf7mailsent` event listener catches the success response. It sees the custom `magic_redirect_url` property and redirects the browser immediately.
 
 ## Troubleshooting
-*   **Group Format:** The level name **must** include a group (e.g., `Group - Level`). If the submitted name does not include the ` - ` separator, validation will fail.
+*   **Group - Level format:** The level name **must** include a group (e.g., `Group - Level`). If the submitted name does not include the ` - ` separator, validation will fail.
 *   **Form ID:** Ensure the ID in the PHP `if ($contact_form->id() != 123)` matches your actual form ID.
 *   **Field Names:** Ensure `$posted_data['your-field-name']` matches the names in your CF7 form template.
 *   **Javascript Placement:** The JS must be loaded on the page where the form exists.

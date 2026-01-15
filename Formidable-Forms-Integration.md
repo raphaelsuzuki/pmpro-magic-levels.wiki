@@ -1,6 +1,6 @@
 # Formidable Forms Integration
 
-Integration with Formidable Forms is best achieved using a PHP code snippet. This ensures that the user is immediately redirected to the PMPro checkout page upon form submission.
+Integration with Formidable Forms is best achieved using the **Internal PHP Integration**. This ensures that the user is immediately redirected to the PMPro checkout page upon form submission.
 
 ## The Strategy
 
@@ -73,7 +73,7 @@ function my_pmpro_magic_levels_redirect( $url, $form, $params ) {
 
 ## Troubleshooting
 
-*   **Group Format:** The level name **must** include a group (e.g., `Group - Level`). If you don't include the ` - ` separator, the process will fail.
+*   **Group - Level format:** The level name **must** include a group (e.g., `Group - Level`). If you don't include the ` - ` separator, the process will fail.
 *   **Form ID:** Ensure `$target_form_id` matches your actual form ID (e.g., `3`).
 *   **Field IDs:** Verify the keys in `FrmEntryMeta::get_meta_value` (e.g., `10`, `11`) match the field IDs from your form builder.
 *   **Redirect Settings:** The form **must** be set to "Redirect to URL" in settings for this filter to trigger.

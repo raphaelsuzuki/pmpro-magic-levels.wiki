@@ -1,44 +1,47 @@
-# PHP Integration
+# Internal PHP Integration
 
-If you are a developer looking to integrate **PMPro Magic Levels** into your custom theme, plugin, or a form plugin that isn't officially documented, you can use the internal PHP API.
+If you are a developer looking to integrate **PMPro Magic Levels** into your custom theme, plugin, or a form plugin that isn't officially documented, you can use the **Internal PHP Integration** API.
 
-## Why Use PHP?
+## Why Use Internal PHP?
 
-Using the internal PHP function `pmpro_magic_levels_process` is the recommended method for any integration happening on the same WordPress site as PMPro.
+Using the **Internal PHP Integration** function `pmpro_magic_levels_process()` is the recommended method for any integration happening on the same WordPress site as PMPro.
 
-*   **Performance:** No network latency (unlike webhooks).
-*   **Security:** Runs entirely server-side; no need to manage or expose API Bearer tokens.
+*   **Performance:** No network latency (unlike the REST API).
+*   **Security:** Runs entirely server-side; no need to manage or expose Bearer Tokens.
 *   **Simplicity:** Returns a simple array with success/fail status and the generated `redirect_url`.
 
 ---
 
-## The Core Function
+### Function Parameters
 
-The primary function to use is `pmpro_magic_levels_process()`.
+#### Required Parameters
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `name` | string | Level name in **"Group - Level"** format (e.g., "Premium - Gold"). Required for proper PMPro 3.x organization. |
+| `billing_amount` | float | The recurring amount to charge per cycle (e.g., `29.99`). |
 
-### Function Signature
+#### Optional Pricing & Billing
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `initial_payment` | float | `0.00` | One-time setup fee or initial payment amount. |
+| `cycle_number` | int | `1` | Billing frequency (e.g., every **1** month). |
+| `cycle_period` | string | `'Month'` | Billing interval: `Day`, `Week`, `Month`, or `Year`. |
+| `billing_limit` | int | `0` | Number of payments before it stops (0 = unlimited). |
+| `trial_amount` | float | `0.00` | The amount to charge during the trial period. |
+| `trial_limit` | int | `0` | Number of cycles the trial remains active. |
+| `expiration_number` | int | `0` | Duration before membership expires. |
+| `expiration_period` | string | `''` | Interval for expiration: `Day`, `Week`, `Month`, `Year`. |
+| `allow_signups` | int | `1` | Set to `0` to disable signups for this dynamic level. |
 
-```php
-/**
- * @param array $level_data {
- *     @type string $name              Required. Group - Level Name (e.g., "Gold - Monthly")
- *     @type float  $billing_amount    Required. Recurring billing amount.
- *     @type string $cycle_period      Optional. Day, Week, Month, Year. Default 'Month'.
- *     @type int    $cycle_number      Optional. Billing frequency. Default 1.
- *     @type float  $initial_payment   Optional. One-time setup fee.
- *     @type array  $protected_pages   Optional. Array of page IDs to protect.
- *     @type array  $protected_categories Optional. Array of category IDs to protect.
- * }
- * @return array {
- *     @type bool   $success      True if level was found/created.
- *     @type int    $level_id     The ID of the membership level.
- *     @type string $redirect_url The dynamic checkout URL.
- *     @type string $error        Error message if success is false.
- *     @type string $code         Machine-readable error code.
- * }
- */
-function pmpro_magic_levels_process( $level_data );
-```
+#### Optional Meta & Protection
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `description` | string | Level description (appears in checkout). |
+| `confirmation` | string | Confirmation message shown after successful checkout. |
+| `account_message`| string | Welcome message shown on the Membership Account page (PMPro 3.0+). |
+| `protected_categories` | array | Array of category IDs to protect (e.g., `[5, 12, 18]`). |
+| `protected_pages` | array | Array of page IDs to protect (e.g., `[42, 67]`). |
+| `protected_posts` | array | Array of post IDs to protect (e.g., `[123, 456]`). |
 
 ---
 
@@ -95,8 +98,8 @@ $raw_price = "¥627,000";
 $clean_price = (float) preg_replace( '/[^0-9.]/', '', $raw_price ); // Result: 627000.0
 ```
 
-### 2. Mandatory Group Format
-PMPro 3.x uses "Groups" to organize levels. The Magic Levels engine **requires** the level name to follow the `Group - Level` format. If the separator ` - ` (space-dash-space) is missing, validation will fail.
+### 2. Mandatory "Group - Level" Format
+PMPro 3.x uses "Groups" to organize levels. The Magic Levels engine **requires** the level name to follow the **Group - Level** format. If the separator ` - ` (space-dash-space) is missing, validation will fail.
 
 ### 3. Avoiding Database Locks
 When integrating with form plugins (like WS Form), avoid using database helper functions (like `get_post_meta` or `wsf_submit_get_value`) inside redirect filters. These filters often run *before* the database transaction is fully committed. Instead, pull your data from the plugin's in-memory submission objects.

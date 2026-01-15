@@ -1,19 +1,19 @@
 # WSForm Integration
 
-This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using either Webhooks (Remote) or PHP (Local).
+This guide provides step-by-step instructions for integrating **Paid Memberships Pro Magic Levels** with **WSForm** using either **REST API Integration (Remote)** or **Internal PHP Integration**.
 
 ## Which Method Should I Use?
 
 | Method | Best For | Pros | Cons |
 | :--- | :--- | :--- | :--- |
-| **WSForm Webhook Action** | Non-developers, quick setup | No code needed, native UI | Higher latency, needs Bearer tokens |
-| **PHP Code Snippet** | Developers, better performance | Instant redirect, more secure | Requires PHP knowledge |
+| **REST API Integration (Remote)** | Non-developers, quick setup | No code needed, native UI | Higher latency, needs Bearer Tokens |
+| **Internal PHP Integration** | Developers, better performance | Instant redirect, more secure | Requires PHP knowledge |
 
 ---
 
-## PHP Integration (Recommended)
+## Internal PHP Integration (Recommended)
 
-Integration via PHP is the most efficient method as it runs locally without network overhead and doesn't require API tokens.
+Integration via **Internal PHP** is the most efficient method as it runs locally without network overhead and doesn't require Bearer Tokens.
 
 ### The Strategy
 
@@ -24,7 +24,7 @@ We will use the `wsf_action_redirect_url` filter to:
 
 ### 1. Create Your Form
 Create a form with fields for:
-*   **Level Name** (e.g. "Group - Level Name")
+*   **Level Name** (using the **Group - Level** format)
 *   **Price**
 *   **Cycle** (Optional)
 
@@ -94,7 +94,7 @@ function my_wsform_pmpro_magic_levels_redirect( $url, $form, $submit, $config ) 
 		return $url;
 	}
 
-	// 5. PROCESS: Dynamic level name (Group - Level)
+	// 5. PROCESS: Dynamic level name (Group - Level format)
 	$level_data = array(
 		'name'            => sprintf( 'Membership - %s', $plan ),
 		'billing_amount'  => $price,
@@ -116,7 +116,7 @@ function my_wsform_pmpro_magic_levels_redirect( $url, $form, $submit, $config ) 
 
 ---
 
-## Webhook Setup in WSForm (Alternative)
+## REST API Integration (Remote) in WSForm (Alternative)
 
 1.  In WSForm, go to your **Form Settings**.
 2.  Click on the **Actions** tab.
@@ -220,7 +220,7 @@ To redirect the user to checkout after a successful submission:
 
 ### 2. "401 Unauthorized" (Webhook)
 *   **Cause**: Invalid token.
-*   **Fix**: Check `Authorization: Bearer YOUR_TOKEN` header and ensure the webhook is enabled in PMPro settings.
+*   **Fix**: Check `Authorization: Bearer YOUR_TOKEN` header and ensure the **REST API Endpoint** is enabled in PMPro settings.
 
 ### 3. Redirect not working
 *   **Cause**: WSForm not parsing response (Webhook) or Filter Priority (PHP).
