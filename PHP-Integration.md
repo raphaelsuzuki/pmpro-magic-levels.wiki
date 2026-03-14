@@ -36,7 +36,7 @@ Using the **Internal PHP Integration** function `pmpro_magic_levels_process()` i
 #### Optional Meta & Protection
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `description` | string | Level description (appears in checkout). |
+| `description` | string | Level description (appears in checkout). Also used by Smart Level Matching and cache fingerprinting. |
 | `confirmation` | string | Confirmation message shown after successful checkout. |
 | `account_message`| string | Welcome message shown on the Membership Account page (PMPro 3.0+). |
 | `protected_categories` | array | Array of category IDs to protect (e.g., `[5, 12, 18]`). |
@@ -103,6 +103,9 @@ PMPro 3.x uses "Groups" to organize levels. The Magic Levels engine **requires**
 
 ### 3. Avoiding Database Locks
 When integrating with form plugins (like WS Form), avoid using database helper functions (like `get_post_meta` or `wsf_submit_get_value`) inside redirect filters. These filters often run *before* the database transaction is fully committed. Instead, pull your data from the plugin's in-memory submission objects.
+
+### 4. Matching Consistency For String Fields
+Smart Level Matching compares normalized text values. The engine normalizes `name`, `description`, `cycle_period`, and `expiration_period` before matching and cache key generation. To maximize level reuse and cache hits, send these fields in a consistent format across requests.
 
 ---
 

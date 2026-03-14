@@ -33,6 +33,7 @@ To prevent your `wp_pmpro_membership_levels` table from growing uncontrollably, 
 
 When a request comes in, the plugin calculates a "fingerprint" based on:
 *   Name (e.g., "Silver - Monthly")
+*   Description
 *   Billing Amount
 *   Cycle Period & Cycle Number
 *   Initial Payment
@@ -42,11 +43,19 @@ When a request comes in, the plugin calculates a "fingerprint" based on:
 
 If a level with these **exact** parameters exists, the plugin returns its ID immediately without creating a new row.
 
+For consistency, string fields used in matching are normalized before comparison:
+*   `name` uses `sanitize_text_field()`
+*   `description` uses `sanitize_textarea_field()`
+*   `cycle_period` uses `sanitize_text_field()`
+*   `expiration_period` uses `sanitize_text_field()`
+
 ---
 
 ## Three-Tier Caching System
 
 The plugin prioritizes performance to ensure that complex forms and high-traffic APIs don't slow down your site:
+
+Cache fingerprints are built from the same normalized matching inputs (including `description`), which improves cache hit consistency when request text includes extra whitespace or formatting differences.
 
 1.  **Tier 1: Memory (Request-Level)**
     *   Stored in a static PHP variable.

@@ -17,9 +17,10 @@ Common issues encountered when integrating **PMPro Magic Levels** and how to sol
     *   *Good:* `Membership - Gold Plan`
 
 ### 3. Levels are always being created (Duplicates)
-*   **Cause:** There is a tiny mismatch in one of the billing parameters (e.g., `0` vs `0.00`).
+*   **Cause:** There is a mismatch in one or more matching parameters (numeric or text), such as pricing differences (`0` vs `0.00`) or changed text fields like `description`.
 *   **Solution:** 
-    *   Ensure all pricing parameters are identical.
+    *   Ensure all matching parameters are identical: `name`, `description`, billing values, cycle values, and expiration values.
+    *   Keep text parameters stable across requests (for example, avoid changing punctuation or line breaks in `description` unless you want a new level).
     *   Check your [Smart Level Matching](Technical-Overview#smart-level-matching) logic.
     *   Clear your transients if you have recently changed pricing filters.
 
